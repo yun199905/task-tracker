@@ -1,0 +1,34 @@
+<div class="page">
+  <div class="card">
+    <h1>{{ title }}</h1>
+    <p class="subtitle">Manage your tasks with Angular + NestJS + PostgreSQL</p>
+
+    <div class="create-row">
+      <input
+        [(ngModel)]="newTask"
+        type="text"
+        placeholder="Enter a new task"
+        (keyup.enter)="add()"
+      />
+      <button (click)="add()">Add</button>
+    </div>
+
+    <div class="task-list">
+      @for (task of tasks(); track task.id) {
+        <div class="task-item">
+          <label class="left">
+            <input type="checkbox" [checked]="task.done" (change)="toggle(task.id)" />
+            <span [class.done]="task.done">{{ task.title }}</span>
+          </label>
+          <button class="delete-btn" (click)="delete(task.id)">Delete</button>
+        </div>
+      }
+    </div>
+
+    <div class="summary">
+      <span>Total: {{ tasks().length }}</span>
+      <span>Done: {{ doneCount() }}</span>
+      <span>Pending: {{ pendingCount() }}</span>
+    </div>
+  </div>
+</div>
